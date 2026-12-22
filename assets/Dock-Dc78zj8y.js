@@ -1,0 +1,1 @@
+import{s as e,t}from"./jsx-runtime-D1epgafi.js";var n=t(),r=[[`/`,`Home`],[`/professional`,`Professional`],[`/projects`,`Projects`],[`/personal`,`Personal`]];function i(){return(0,n.jsx)(`nav`,{className:`dock`,"aria-label":`Sections`,children:r.map(([t,r])=>(0,n.jsx)(e,{to:t,end:!0,className:({isActive:e})=>e?`on`:``,children:r},t))})}export{i as t};

@@ -1,1 +1,0 @@
-var e=`/assets/title-bg-day-BUklqaaD.mp4`;export{e as default};
