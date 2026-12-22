@@ -1,0 +1,30 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: #07070a; font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the switcher every world carries, so nobody gets stuck */
+.dock {
+  position: fixed; z-index: 100; left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: flex; gap: 2px; padding: 5px; border-radius: 999px; white-space: nowrap;
+  background: rgba(12, 12, 16, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+.dock a { padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 500; text-decoration: none; color: #c9c9d2; transition: background 160ms, color 160ms; }
+.dock a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.dock a.on { background: #fff; color: #0c0c10; }
+.dock a:focus-visible { outline-color: #fff; }
+@media (max-width: 480px) { .dock a { padding: 8px 10px; font-size: 12px; } }
+
+/* each world opens as a circle from the middle */
+.world { animation: world-in 700ms cubic-bezier(0.7, 0, 0.2, 1) backwards; }
+@keyframes world-in { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(150% at 50% 50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .world { animation: none; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
